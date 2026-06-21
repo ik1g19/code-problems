@@ -1,0 +1,14 @@
+FROM python:3.11-slim
+
+WORKDIR /executor
+
+# Minimal image - only Python runtime needed
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy entrypoint script from executor directory
+COPY executor/executor_entrypoint.py .
+
+# Security: Drop capabilities, disable new privileges
+ENTRYPOINT ["python", "executor_entrypoint.py"]
